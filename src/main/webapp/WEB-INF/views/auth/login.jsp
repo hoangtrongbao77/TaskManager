@@ -38,12 +38,6 @@
 
         <p class="small" style="text-align:center">Chưa có tài khoản?
             <a href="${pageContext.request.contextPath}/register">Đăng ký miễn phí</a></p>
-
-        <div class="demo-box">
-            <strong>Tài khoản demo</strong><br>
-            Người dùng: <code>demo</code> / <code>123456</code><br>
-            Quản trị: <code>admin</code> / <code>admin123</code>
-        </div>
     </div>
 </div>
 </body>
