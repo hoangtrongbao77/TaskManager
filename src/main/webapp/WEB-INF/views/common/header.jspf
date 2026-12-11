@@ -1,0 +1,62 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<%-- Header dùng chung. Trang gọi cần đặt trước: pageTitle, activeMenu --%>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><c:out value="${pageTitle}"/> - TaskManager</title>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/style.css">
+</head>
+<body>
+<c:set var="ctx" value="${pageContext.request.contextPath}"/>
+<c:set var="me" value="${requestScope.currentUser}"/>
+<div class="layout">
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="${ctx}/dashboard" class="logo">Task<span>Manager</span></a>
+
+            <nav class="topnav">
+                <a href="${ctx}/dashboard" class="${activeMenu == 'dashboard' ? 'active' : ''}">Tổng quan</a>
+                <a href="${ctx}/tasks" class="${activeMenu == 'tasks' ? 'active' : ''}">Công việc</a>
+                <a href="${ctx}/categories" class="${activeMenu == 'categories' ? 'active' : ''}">Danh mục</a>
+                <a href="${ctx}/statistics" class="${activeMenu == 'statistics' ? 'active' : ''}">
+                    Thống kê <c:if test="${not me.premium}"><span class="badge badge-premium">PRO</span></c:if>
+                </a>
+                <c:if test="${not me.admin}">
+                    <a href="${ctx}/premium" class="${activeMenu == 'premium' ? 'active' : ''}">Nâng cấp</a>
+                </c:if>
+                <a href="${ctx}/wallet" class="${activeMenu == 'wallet' ? 'active' : ''}">Ví</a>
+                <a href="${ctx}/profile" class="${activeMenu == 'profile' ? 'active' : ''}">Hồ sơ</a>
+
+                <c:if test="${me.admin}">
+                    <span class="nav-divider"></span>
+                    <a href="${ctx}/admin" class="${activeMenu == 'admin' ? 'active' : ''}">Admin</a>
+                    <a href="${ctx}/admin/topups" class="${activeMenu == 'admin-topups' ? 'active' : ''}">Duyệt nạp</a>
+                    <a href="${ctx}/admin/packages" class="${activeMenu == 'admin-packages' ? 'active' : ''}">Gói VIP</a>
+                </c:if>
+            </nav>
+
+            <div class="user-box">
+                <strong class="user-name"><c:out value="${me.fullName}"/></strong>
+                <c:choose>
+                    <c:when test="${me.admin}"><span class="badge badge-premium">Admin</span></c:when>
+                    <c:when test="${me.premium}"><span class="badge badge-premium">Premium</span></c:when>
+                    <c:otherwise><span class="badge badge-free">Free</span></c:otherwise>
+                </c:choose>
+                <form method="post" action="${ctx}/logout" class="inline">
+                    <input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
+                    <button type="submit">Đăng xuất</button>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <c:if test="${not empty sessionScope.flash}">
+            <div class="alert alert-${sessionScope.flashType}"><c:out value="${sessionScope.flash}"/></div>
+            <c:remove var="flash" scope="session"/>
+            <c:remove var="flashType" scope="session"/>
+        </c:if>
