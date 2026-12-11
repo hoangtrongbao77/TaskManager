@@ -12,9 +12,9 @@ public final class DBContext {
     private static final String URL = "jdbc:mysql://gateway01.ap-southeast-1.prod.aws.tidbcloud.com:4000/taskmanager"
             + "?useUnicode=true&characterEncoding=UTF-8"
             + "&serverTimezone=Asia/Ho_Chi_Minh"
-            + "&sslMode=VERIFY_IDENTITY&enabledTLSProtocols=TLSv1.2,TLSv1.3";
+            + "&sslMode=REQUIRED";
     private static final String USER = "38mzA5umFLTpUy7.root";
-    private static final String PASSWORD = "DIEN_MAT_KHAU_TIDB_VAO_DAY";
+    private static final String PASSWORD = "GKnzTQZ2cRu4usce";
 
     static {
         try {
