@@ -6,7 +6,7 @@
 
 <div class="page-head">
     <div>
-        <h1>Quản lý gói Premium (Product)</h1>
+        <h1>Quản lý gói Premium</h1>
         <div class="muted">Gói bị ẩn sẽ không hiển thị trên trang bảng giá nhưng đơn hàng cũ vẫn được giữ.</div>
     </div>
 </div>
