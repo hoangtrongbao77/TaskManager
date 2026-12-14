@@ -123,4 +123,16 @@ public class UserDAO {
         }
         return list;
     }
+    // Đặt lại mật khẩu khi khớp cả username và email
+    public boolean resetPasswordByUsernameAndEmail(String username, String email, String salt, String newPasswordHash) throws SQLException {
+        String sql = "UPDATE users SET salt = ?, password_hash = ? WHERE username = ? AND email = ?";
+        try (Connection conn = DBContext.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, salt);
+            ps.setString(2, newPasswordHash);
+            ps.setString(3, username);
+            ps.setString(4, email);
+            return ps.executeUpdate() > 0;
+        }
+    }
 }

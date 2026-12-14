@@ -14,7 +14,7 @@ import java.io.IOException;
 import java.sql.SQLException;
 
 /**
- * Bắt buộc đăng nhập với mọi trang (trừ login/register/assets).
+ * Bắt buộc đăng nhập với mọi trang (trừ login/register/forgot-password/assets).
  * Mỗi request đọc lại user từ DB để số dư & hạn Premium luôn chính xác,
  * rồi đặt vào request attribute "currentUser".
  */
@@ -29,7 +29,7 @@ public class AuthFilter implements Filter {
         HttpServletResponse resp = (HttpServletResponse) response;
         String path = req.getRequestURI().substring(req.getContextPath().length());
 
-        if (path.equals("/login") || path.equals("/register") || path.startsWith("/assets/")) {
+        if (path.equals("/login") || path.equals("/register") || path.equals("/forgot-password") || path.startsWith("/assets/")) {
             chain.doFilter(request, response);
             return;
         }

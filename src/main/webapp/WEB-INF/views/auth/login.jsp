@@ -38,6 +38,9 @@
 
         <p class="small" style="text-align:center">Chưa có tài khoản?
             <a href="${pageContext.request.contextPath}/register">Đăng ký miễn phí</a></p>
+        <div style="text-align: right; margin-top: 6px; margin-bottom: 12px; font-size: 13px;">
+    <a href="${pageContext.request.contextPath}/forgot-password">Quên mật khẩu?</a>
+</div>
     </div>
 </div>
 </body>
